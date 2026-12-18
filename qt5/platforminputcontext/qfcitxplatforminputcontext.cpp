@@ -615,13 +615,13 @@ void QFcitxPlatformInputContext::cursorRectChanged() {
     }
 
     // not sure if this is necessary but anyway, qt's screen used to be buggy.
-    if (!inputWindow->screen()) {
+    if (!inputWindow->screen() || !inputWindow->handle()) {
         return;
     }
 
     qreal scale = inputWindow->devicePixelRatio();
-    qreal platformScale = inputWindow->handle()->devicePixelRatio();
     if (data.capability & FcitxCapabilityFlag_RelativeRect) {
+        qreal platformScale = inputWindow->handle()->devicePixelRatio();
         auto margins = inputWindow->frameMargins();
         r.translate(margins.left(), margins.top());
         r = QRect(r.topLeft() * scale, r.size() * scale);
