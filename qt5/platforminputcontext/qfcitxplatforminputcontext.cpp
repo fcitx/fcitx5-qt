@@ -21,6 +21,10 @@
 #include <qpa/qplatformwindow.h>
 #include <qpa/qwindowsysteminterface.h>
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+#include <QInputDevice>
+#endif
+
 #include <cerrno>
 #include <csignal>
 #include <unistd.h>
@@ -1062,8 +1066,14 @@ void QFcitxPlatformInputContext::forwardEvent(QWindow *window,
             globalPos = window->screen()->handle()->cursor()->pos();
             pos = window->mapFromGlobal(globalPos);
         }
+#if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
+        const QInputDevice *device = keyEvent.device();
+        QWindowSystemInterface::handleContextMenuEvent(window, device, pos,
+	                                               globalPos, modifiers);
+#else
         QWindowSystemInterface::handleContextMenuEvent(window, false, pos,
                                                        globalPos, modifiers);
+#endif
     }
     QWindowSystemInterface::handleExtendedKeyEvent(window, time, type, qtcode,
                                                    modifiers, code, sym, state,
