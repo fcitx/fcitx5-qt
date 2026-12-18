@@ -1069,7 +1069,7 @@ void QFcitxPlatformInputContext::forwardEvent(QWindow *window,
 #if QT_VERSION >= QT_VERSION_CHECK(6, 13, 0)
         const QInputDevice *device = keyEvent.device();
         QWindowSystemInterface::handleContextMenuEvent(window, device, pos,
-	                                               globalPos, modifiers);
+                                                       globalPos, modifiers);
 #else
         QWindowSystemInterface::handleContextMenuEvent(window, false, pos,
                                                        globalPos, modifiers);
