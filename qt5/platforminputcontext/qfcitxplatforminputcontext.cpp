@@ -426,19 +426,25 @@ void QFcitxPlatformInputContext::update(Qt::InputMethodQueries queries) {
         CHECK_HINTS(Qt::ImhHiddenText, Password)
         CHECK_HINTS(Qt::ImhSensitiveData, Sensitive)
         CHECK_HINTS(Qt::ImhNoAutoUppercase, NoAutoUpperCase)
-        CHECK_HINTS(Qt::ImhPreferNumbers, Number)
-        CHECK_HINTS(Qt::ImhPreferUppercase, Uppercase)
-        CHECK_HINTS(Qt::ImhPreferLowercase, Lowercase)
+#if QT_VERSION >= QT_VERSION_CHECK(6, 12, 0)
+        CHECK_HINTS(Qt::ImhPreferNumbers | Qt::ImhFormattedNumbersOnly |
+                        Qt::ImhDecimalNumbersOnly,
+                    Number)
+#else
+        CHECK_HINTS(Qt::ImhPreferNumbers | Qt::ImhFormattedNumbersOnly, Number)
+#endif
+        CHECK_HINTS(Qt::ImhPreferUppercase | Qt::ImhUppercaseOnly, Uppercase)
+        CHECK_HINTS(Qt::ImhPreferLowercase | Qt::ImhLowercaseOnly, Lowercase)
         CHECK_HINTS(Qt::ImhNoPredictiveText, NoSpellCheck)
+        CHECK_HINTS(Qt::ImhDate, Date)
+        CHECK_HINTS(Qt::ImhTime, Time)
         CHECK_HINTS(Qt::ImhDigitsOnly, Digit)
-        CHECK_HINTS(Qt::ImhFormattedNumbersOnly, Number)
-        CHECK_HINTS(Qt::ImhUppercaseOnly, Uppercase)
-        CHECK_HINTS(Qt::ImhLowercaseOnly, Lowercase)
         CHECK_HINTS(Qt::ImhDialableCharactersOnly, Dialable)
         CHECK_HINTS(Qt::ImhEmailCharactersOnly, Email)
-        CHECK_HINTS(Qt::ImhPreferLatin, Alpha)
+        CHECK_HINTS(Qt::ImhPreferLatin | Qt::ImhLatinOnly, Alpha)
         CHECK_HINTS(Qt::ImhUrlCharactersOnly, Url)
         CHECK_HINTS(Qt::ImhMultiLine, Multiline)
+#undef CHECK_HINTS
     }
 
     bool setSurrounding = false;

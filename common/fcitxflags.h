@@ -31,6 +31,8 @@ enum FcitxCapabilityFlag : uint64_t {
     FcitxCapabilityFlag_GetIMInfoOnFocus = (1 << 23),
     FcitxCapabilityFlag_RelativeRect = (1 << 24),
 
+    FcitxCapabilityFlag_Date = (1ull << 33),
+    FcitxCapabilityFlag_Time = (1ull << 34),
     FcitxCapabilityFlag_Multiline = (1ull << 35),
     FcitxCapabilityFlag_Sensitive = (1ull << 36),
     FcitxCapabilityFlag_KeyEventOrderFix = (1ull << 37),
