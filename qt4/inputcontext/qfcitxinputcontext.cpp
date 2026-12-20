@@ -218,24 +218,22 @@ void QFcitxInputContext::update() {
         Qt::InputMethodHints hints = input->inputMethodHints();
 
 #define CHECK_HINTS(_HINTS, _CAPABILITY)                                       \
-    if (hints & _HINTS)                                                        \
+    if (hints & (_HINTS))                                                      \
         addCapability(data, FcitxCapabilityFlag_##_CAPABILITY);                \
     else                                                                       \
         removeCapability(data, FcitxCapabilityFlag_##_CAPABILITY);
 
         CHECK_HINTS(Qt::ImhHiddenText, Password)
         CHECK_HINTS(Qt::ImhNoAutoUppercase, NoAutoUpperCase)
-        CHECK_HINTS(Qt::ImhPreferNumbers, Number)
-        CHECK_HINTS(Qt::ImhPreferUppercase, Uppercase)
-        CHECK_HINTS(Qt::ImhPreferLowercase, Lowercase)
+        CHECK_HINTS(Qt::ImhPreferNumbers | Qt::ImhFormattedNumbersOnly, Number)
+        CHECK_HINTS(Qt::ImhPreferUppercase | Qt::ImhUppercaseOnly, Uppercase)
+        CHECK_HINTS(Qt::ImhPreferLowercase | Qt::ImhLowercaseOnly, Lowercase)
         CHECK_HINTS(Qt::ImhNoPredictiveText, NoSpellCheck)
         CHECK_HINTS(Qt::ImhDigitsOnly, Digit)
-        CHECK_HINTS(Qt::ImhFormattedNumbersOnly, Number)
-        CHECK_HINTS(Qt::ImhUppercaseOnly, Uppercase)
-        CHECK_HINTS(Qt::ImhLowercaseOnly, Lowercase)
         CHECK_HINTS(Qt::ImhDialableCharactersOnly, Dialable)
         CHECK_HINTS(Qt::ImhEmailCharactersOnly, Email)
         CHECK_HINTS(Qt::ImhUrlCharactersOnly, Url)
+#undef CHECK_HINTS
     }
 
     bool setSurrounding = false;
