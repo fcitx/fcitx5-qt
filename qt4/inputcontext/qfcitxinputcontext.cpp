@@ -160,7 +160,7 @@ void QFcitxInputContext::mouseHandler(int cursorPosition, QMouseEvent *event) {
         return;
     }
     if (FcitxQtInputContextProxy *proxy = validIC();
-        proxy->supportInvokeAction()) {
+        proxy && proxy->supportInvokeAction()) {
         proxy->invokeAction(action, cursorPosition);
     } else {
         if (cursorPosition <= 0 || cursorPosition >= preedit_.length()) {
